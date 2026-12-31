@@ -4,6 +4,8 @@
 
 Generate badges from Jupyter notebooks hosted on GitHub for different services.
 
+The copied Markdown includes badges for Binder, Colab, Deepnote and nbviewer.
+
 ## Usage
 
 ### Via [pipx](https://github.com/pypa/pipx)
