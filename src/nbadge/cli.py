@@ -4,7 +4,12 @@ import click
 import pyperclip
 from giturlparse import parse
 
-from .constants import BINDER_BASE_BADGE, COLAB_BASE_BADGE, DEEPNOTE_BASE_BADGE
+from .constants import (
+    BINDER_BASE_BADGE,
+    COLAB_BASE_BADGE,
+    DEEPNOTE_BASE_BADGE,
+    NBVIEWER_BASE_BADGE,
+)
 
 
 # https://click.palletsprojects.com/en/8.1.x/setuptools/
@@ -27,7 +32,11 @@ def main(url: str) -> None:
     )
     deepnote_badge = DEEPNOTE_BASE_BADGE.format(url=quote_plus(url))
 
-    all_badges = " ".join([binder_badge, colab_badge, deepnote_badge])
+    nbviewer_badge = NBVIEWER_BASE_BADGE.format(
+        owner=p.owner, repo=p.repo, ref=ref, notebook=notebook
+    )
+
+    all_badges = " ".join([binder_badge, colab_badge, deepnote_badge, nbviewer_badge])
 
     click.secho("Badges:", bold=True)
     click.echo(all_badges)
